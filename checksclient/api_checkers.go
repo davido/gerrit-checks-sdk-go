@@ -37,6 +37,8 @@ GetPluginsChecksCheckers List Checkers
 
 Retrieves all checkers.
 
+Note that only users with the Administrate Checkers global capability are permitted to list checkers.
+
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @return ApiGetPluginsChecksCheckersRequest
 */
@@ -136,6 +138,8 @@ func (r ApiGetPluginsChecksCheckersCheckerIdRequest) Execute() (*CheckerInfo, *h
 GetPluginsChecksCheckersCheckerId Get Checker
 
 Retrieves a checker.
+
+Note that only users with the Administrate Checkers global capability are permitted to retrieve checkers.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param checkerId
@@ -245,6 +249,10 @@ PostPluginsChecksCheckers Create Checker
 
 Creates a new checker.
 
+In the request body the data for the checker must be provided as a CheckerCreateInput entity.
+
+Note that only users with the Administrate Checkers global capability are permitted to create checkers.
+
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @return ApiPostPluginsChecksCheckersRequest
 */
@@ -352,6 +360,10 @@ func (r ApiPostPluginsChecksCheckersCheckerIdRequest) Execute() (*CheckerInfo, *
 PostPluginsChecksCheckersCheckerId Update Checker
 
 Updates a checker.
+
+The new property values must be set in the request body in a CheckerUpdateInput entity.
+
+This REST endpoint supports partial updates of the checker property set. Only properties that are set in the CheckerUpdateInput entity are updated. Properties that are not set in the input (or that have `null` as value) are not touched.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param checkerId

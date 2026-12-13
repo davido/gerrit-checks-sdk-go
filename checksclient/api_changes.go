@@ -52,6 +52,8 @@ GetChangesChangeIdRevisionsRevisionIdChecks List Checks
 
 Retrieves all checks for a given revision and change.
 
+Additional fields can be obtained by adding `o` parameters.
+
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param changeId
  @param revisionId
@@ -186,6 +188,10 @@ GetChangesChangeIdRevisionsRevisionIdChecksCheckId Get Check
 
 Retrieves a check.
 
+Returns a check regardless of the state that the checker is in (also for `DISABLED` checkers).
+
+Additional fields can be obtained by adding `o` parameters.
+
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param changeId
  @param revisionId
@@ -316,6 +322,10 @@ PostChangesChangeIdRevisionsRevisionIdChecks Create Check
 
 Creates a new check.
 
+In the request body the data for the checker must be provided as a CheckInput entity.
+
+Note that only users with the Administrate Checkers global capability are permitted to create check.
+
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param changeId
  @param revisionId
@@ -431,6 +441,10 @@ func (r ApiPostChangesChangeIdRevisionsRevisionIdChecksCheckIdRequest) Execute()
 PostChangesChangeIdRevisionsRevisionIdChecksCheckId Update Check
 
 Updates a check. The semantics are the same as for CreateCheck.
+
+This REST endpoint supports partial updates of the checker property set. Only properties that are set in the CheckInput entity are updated. Properties that are not set in the input (or that have `null` as value) are not touched.
+
+If the checker-id is provided as part of the URL, it must either match the value provided in the request body via CheckInput or the value in the request body is omitted.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param changeId
@@ -558,6 +572,10 @@ func (r ApiPostChangesChangeIdRevisionsRevisionIdChecksCheckIdRerunRequest) Exec
 PostChangesChangeIdRevisionsRevisionIdChecksCheckIdRerun Rerun Check
 
 Reruns a check. As response the CheckInfo entity is returned that describes the created check.
+
+Notification options may be specified as RerunInput entity in the request body.
+
+This REST endpoint supports rerunning a check. It also resets all relevant check fields such as `message`, `url`, `started` and `finished`.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param changeId
